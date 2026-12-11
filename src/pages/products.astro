@@ -1,0 +1,19 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Navbar from "../components/Navbar.jsx";
+import ProductsPage from "../components/ProductsPage.jsx";
+import ContactCTA from "../components/ContactCTA.jsx";
+import Footer from "../components/Footer.jsx";
+---
+
+<MainLayout
+  title="Products & Solutions | WeMoren Web Services"
+  description="Explore software development, web solutions, business automation and education technology from WeMoren Web Services."
+>
+  <Navbar client:load />
+  <main>
+    <ProductsPage />
+    <ContactCTA />
+  </main>
+  <Footer />
+</MainLayout>

@@ -1,0 +1,225 @@
+.contact-cta {
+  padding: 40px 0 100px;
+  background: #ffffff;
+}
+
+.contact-cta-panel {
+  position: relative;
+  display: flex;
+  min-height: 390px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 65px 70px;
+  overflow: hidden;
+  border-radius: 26px;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(37, 99, 235, 0.28),
+      transparent 35%
+    ),
+    linear-gradient(120deg, #0a0f24 0%, #111b35 100%);
+}
+
+.contact-cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.contact-cta .section-eyebrow {
+  color: #93b4ff;
+}
+
+.contact-cta-content h2 {
+  margin: 20px 0 0;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+}
+
+.contact-cta-content h2 span {
+  display: block;
+  color: #75a1ff;
+}
+
+.contact-cta-content > p {
+  max-width: 590px;
+  margin: 22px 0 0;
+  color: #c0cadc;
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+.contact-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.contact-cta-primary,
+.contact-cta-secondary {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.contact-cta-primary {
+  color: #ffffff;
+  background: #2563eb;
+}
+
+.contact-cta-primary:hover {
+  transform: translateY(-2px);
+  background: #1d4ed8;
+}
+
+.contact-cta-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.contact-cta-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.contact-cta-mark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow:
+    0 0 0 22px rgba(255, 255, 255, 0.025),
+    0 0 0 44px rgba(255, 255, 255, 0.015);
+}
+
+.contact-cta-mark > span {
+  color: rgba(255, 255, 255, 0.14);
+  font-size: 8rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.12em;
+}
+
+.contact-cta-mark small {
+  margin-top: 5px;
+  color: #9aabc8;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.contact-cta-decoration {
+  position: absolute;
+  border: 1px solid rgba(117, 161, 255, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.contact-cta-decoration-one {
+  width: 420px;
+  height: 420px;
+  top: -280px;
+  right: 20%;
+}
+
+.contact-cta-decoration-two {
+  width: 300px;
+  height: 300px;
+  bottom: -240px;
+  left: 35%;
+}
+
+@media (max-width: 850px) {
+  .contact-cta-panel {
+    min-height: auto;
+    padding: 55px 45px;
+  }
+
+  .contact-cta-content {
+    max-width: 100%;
+  }
+
+  .contact-cta-mark {
+    width: 170px;
+    height: 170px;
+  }
+
+  .contact-cta-mark > span {
+    font-size: 6rem;
+  }
+}
+
+@media (max-width: 650px) {
+  .contact-cta {
+    padding: 25px 0 70px;
+  }
+
+  .contact-cta-panel {
+    align-items: center;
+    flex-direction: column;
+    gap: 28px;
+    padding: 42px 22px;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  .contact-cta-content {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .contact-cta-content h2 {
+    font-size: clamp(2.1rem, 8vw, 2.55rem);
+  }
+
+  .contact-cta-content > p {
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 0.9rem;
+  }
+
+  .contact-cta-actions {
+    align-items: stretch;
+    flex-direction: column;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .contact-cta-primary,
+  .contact-cta-secondary {
+    width: 100%;
+  }
+
+  .contact-cta-mark {
+    display: none;
+  }
+}

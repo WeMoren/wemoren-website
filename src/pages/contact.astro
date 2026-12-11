@@ -1,0 +1,17 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Navbar from "../components/Navbar.jsx";
+import ContactPage from "../components/ContactPage.jsx";
+import Footer from "../components/Footer.jsx";
+---
+
+<MainLayout
+  title="Contact Us | WeMoren Web Services"
+  description="Have a project or idea in mind? Contact WeMoren Web Services to discuss software development, web development, business automation and education technology solutions."
+>
+  <Navbar client:load />
+  <main>
+    <ContactPage client:load />
+  </main>
+  <Footer />
+</MainLayout>

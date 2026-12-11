@@ -1,16 +1,783 @@
 ---
+import MainLayout from "../layouts/MainLayout.astro";
+import Navbar from "../components/Navbar.jsx";
+import HomeIntro from "../components/HomeIntro.jsx";
+import ServicesSection from "../components/ServicesSection.jsx";
+import FeaturedProduct from "../components/FeaturedProduct.jsx";
+import WhyChooseSection from "../components/WhyChooseSection.jsx";
+import ContactCTA from "../components/ContactCTA.jsx";
+import Footer from "../components/Footer.jsx";
+
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<MainLayout
+  title="WeMoren Web Services | Imagine. Build. Transform."
+ description="We turn ideas into technology and technology into real-world impact through software, web development, automation and education technology."
+>
+  <Navbar client:load />
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            TECHNOLOGY BUILT AROUND POSSIBILITIES
+          </div>
+
+          <h1>
+            Imagine.
+            <span>Build.</span>
+            Transform.
+          </h1>
+
+          <p class="hero-description">
+            We turn ideas into technology and technology into possibilities.
+            We build digital solutions that help businesses and organisations
+            move forward.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/products/wws-edusuite/demo" class="hero-button hero-button-primary">
+              Explore Our Solutions
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a href="/contact" class="hero-button hero-button-secondary">
+              Let's Talk
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span class="hero-trust-line"></span>
+            <p>Ideas into technology. Technology into possibilities.</p>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-orbit hero-orbit-outer"></div>
+          <div class="hero-orbit hero-orbit-inner"></div>
+
+          <div class="hero-center">
+            
+              <img 
+                 src='/public/brand/orbital-logo.png' alt="WeMoren Web Services"
+                  width="78px"
+                  height="78px"
+              >
+            
+            <span>WeMoren</span>
+            <small>Web Services</small>
+          </div>
+
+          <div class="hero-node hero-node-one">
+            <span class="hero-node-icon">01</span>
+            <span>Imagine</span>
+          </div>
+
+          <div class="hero-node hero-node-two">
+            <span class="hero-node-icon">02</span>
+            <span>Build</span>
+          </div>
+
+          <div class="hero-node hero-node-three">
+            <span class="hero-node-icon">03</span>
+            <span>Transform</span>
+          </div>
+
+          <div class="hero-visual-caption">
+            <span></span>
+            Turning vision into digital reality
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="container hero-bottom-inner">
+          <span>SOFTWARE DEVELOPMENT</span>
+          <span>WEB DEVELOPMENT</span>
+          <span>BUSINESS AUTOMATION</span>
+          <span>EDUCATION TECHNOLOGY</span>
+        </div>
+      </div>
+    </section>
+    <HomeIntro />
+    <ServicesSection />
+    <FeaturedProduct />
+    <WhyChooseSection />
+    <ContactCTA />
+  </main>
+  <Footer />
+</MainLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 680px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 48px;
+    padding-block: 95px 100px;
+  }
+
+  .hero-content {
+    max-width: 620px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 29px;
+    color: #A8B3C7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .hero-eyebrow-dot,
+  .hero-visual-caption span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 14px rgba(37, 99, 235, 0.8);
+  }
+
+  .hero h1 {
+    max-width: 650px;
+    margin-bottom: 26px;
+    font-size: clamp(54px, 6.4vw, 82px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -5px;
+  }
+
+  .hero h1 span {
+    color: #60A5FA;
+  }
+
+  .hero-description {
+    max-width: 510px;
+    margin-bottom: 34px;
+    color: #B7C1D3;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hero-button {
+    min-height: 53px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 23px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s ease;
+  }
+
+  .hero-button-primary {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  .hero-button-primary:hover {
+    background: #1D4ED8;
+    transform: translateY(-3px);
+  }
+
+  .hero-button-primary span {
+    font-size: 19px;
+  }
+
+  .hero-button-secondary {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+
+  .hero-button-secondary:hover {
+    border-color: #60A5FA;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 48px;
+  }
+
+  .hero-trust-line {
+    width: 30px;
+    height: 2px;
+    background: #60A5FA;
+  }
+
+  .hero-trust p {
+    margin: 0;
+    color: #8F9CB3;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(100px);
+    opacity: 0.13;
+  }
+
+  .hero-glow-one {
+    top: -240px;
+    right: 5%;
+    background: #2563EB;
+  }
+
+  .hero-glow-two {
+    bottom: -300px;
+    left: 15%;
+    background: #60A5FA;
+  }
+
+  .hero-visual {
+    position: relative;
+    width: min(100%, 480px);
+    aspect-ratio: 1;
+    justify-self: end;
+    display: grid;
+    place-items: center;
+  }
+
+  .hero-orbit {
+    position: absolute;
+    border: 1px solid rgba(148, 177, 224, 0.16);
+    border-radius: 50%;
+  }
+
+  .hero-orbit-outer {
+    width: 92%;
+    height: 92%;
+  }
+
+  .hero-orbit-inner {
+    width: 67%;
+    height: 67%;
+    border-style: dashed;
+    border-color: rgba(96, 165, 250, 0.35);
+  }
+
+  .hero-center {
+    position: relative;
+    z-index: 2;
+    width: 190px;
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #17294C, #0D1630);
+    box-shadow: 0 0 65px rgba(37, 99, 235, 0.18);
+  }
+
+
+  .hero-center > span {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .hero-center small {
+    margin-top: 5px;
+    color: #8FA7CC;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+  }
+
+  .hero-node {
+    position: absolute;
+    z-index: 3;
+    min-width: 112px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 13px;
+    border: 1px solid rgba(148, 177, 224, 0.22);
+    border-radius: 10px;
+    background: #14213C;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    color: #E8EEFA;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .hero-node-icon {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: rgba(37, 99, 235, 0.2);
+    color: #60A5FA;
+    font-size: 9px;
+  }
+
+  .hero-node-one {
+    top: 13%;
+    left: 2%;
+  }
+
+  .hero-node-two {
+    top: 34%;
+    right: -2%;
+  }
+
+  .hero-node-three {
+    bottom: 12%;
+    left: 15%;
+  }
+
+  .hero-visual-caption {
+    position: absolute;
+    right: 0;
+    bottom: -9px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #8F9CB3;
+    font-size: 10px;
+  }
+
+  .hero-visual-caption span {
+    width: 6px;
+    height: 6px;
+  }
+
+  .hero-bottom {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .hero-bottom-inner {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .hero-bottom-inner span {
+    color: #8795AD;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      min-height: auto;
+    }
+
+    .hero-container {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-block: 76px 54px;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 680px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      justify-content: center;
+      margin-bottom: 22px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+    }
+
+    .hero h1 {
+      max-width: 620px;
+      margin: 0 auto 22px;
+      font-size: clamp(48px, 8vw, 68px);
+      line-height: 1.08;
+      letter-spacing: -3px;
+    }
+
+    .hero-description {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      justify-content: center;
+    }
+
+    .hero-trust {
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    .hero-visual {
+      width: min(100%, 400px);
+      justify-self: center;
+    }
+
+    .hero-bottom-inner {
+      min-height: 76px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-block: 18px;
+      gap: 14px 24px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-container {
+      gap: 8px;
+      padding-block: 58px 38px;
+    }
+
+    .hero-eyebrow {
+      max-width: 100%;
+      margin-bottom: 19px;
+      font-size: 8px;
+      letter-spacing: 1.15px;
+    }
+
+    .hero h1 {
+      max-width: 430px;
+      margin-bottom: 18px;
+      font-size: clamp(43px, 11.5vw, 58px);
+      line-height: 1.06;
+      letter-spacing: -2.6px;
+    }
+
+    .hero-description {
+      max-width: 420px;
+      margin-bottom: 25px;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      width: 100%;
+      max-width: 340px;
+      margin-inline: auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 11px;
+    }
+
+    .hero-button {
+      width: 100%;
+      min-height: 52px;
+      padding-inline: 18px;
+    }
+
+    .hero-trust {
+      margin-top: 23px;
+      gap: 9px;
+    }
+
+    .hero-trust p {
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .hero-visual {
+      width: min(100%, 330px);
+      margin: 8px auto 0;
+    }
+
+    .hero-orbit-outer {
+      width: 88%;
+      height: 88%;
+    }
+
+    .hero-orbit-inner {
+      width: 62%;
+      height: 62%;
+    }
+
+    .hero-center {
+      width: 132px;
+      height: 132px;
+    }
+
+    .hero-center > span {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    .hero-center small {
+      font-size: 7px;
+      letter-spacing: 1.8px;
+    }
+
+    .hero-node {
+      min-width: 0;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 9px;
+    }
+
+    .hero-node-icon {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      font-size: 8px;
+    }
+
+    .hero-node-one {
+      top: 12%;
+      left: 1%;
+    }
+
+    .hero-node-two {
+      top: 35%;
+      right: 1%;
+    }
+
+    .hero-node-three {
+      bottom: 12%;
+      left: 5%;
+    }
+
+    .hero-visual-caption {
+      right: 50%;
+      bottom: -2px;
+      width: max-content;
+      max-width: 100%;
+      transform: translateX(50%);
+      font-size: 8px;
+    }
+
+    .hero-bottom-inner {
+      min-height: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-items: center;
+      gap: 13px 10px;
+      padding-block: 19px;
+    }
+
+    .hero-bottom-inner span {
+      font-size: 7px;
+      letter-spacing: 1px;
+      line-height: 1.5;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .hero-container {
+      padding-top: 48px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      letter-spacing: -2px;
+    }
+
+    .hero-visual {
+      width: min(100%, 290px);
+    }
+
+    .hero-node {
+      padding: 6px 7px;
+      font-size: 8px;
+    }
+
+    .hero-node-three {
+      left: 2%;
+    }
+
+    .hero-bottom-inner span {
+      font-size: 6.5px;
+    }
+  }
+
+  /* Hero viewport overflow protection */
+  .hero {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .hero-container,
+  .hero-content,
+  .hero-visual,
+  .hero-bottom-inner {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero h1,
+  .hero-description,
+  .hero-trust p {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 600px) {
+    .hero-container {
+      width: calc(100% - 36px);
+      padding-inline: 0;
+    }
+
+    .hero-content {
+      width: 100%;
+    }
+
+    .hero-content h1{
+      font-size:20px;
+    }
+
+    .hero-eyebrow {
+      max-width: 100%;
+      flex-wrap: wrap;
+      line-height: 1.6;
+    }
+
+    .hero h1 {
+      width: 100%;
+      font-size: clamp(38px, 10.5vw, 52px);
+      letter-spacing: -2px;
+      overflow-wrap: normal;
+    }
+
+    .hero-description {
+      width: 100%;
+    }
+
+    .hero-actions {
+      min-width: 0;
+    }
+
+    .hero-button {
+      min-width: 0;
+    }
+
+    .hero-visual {
+      width: 100%;
+      max-width: 330px;
+      min-width: 0;
+      overflow: visible;
+    }
+
+    .hero-node {
+      max-width: calc(50% - 8px);
+      box-sizing: border-box;
+      white-space: nowrap;
+    }
+
+    .hero-node-one {
+      left: 0;
+    }
+
+    .hero-node-two {
+      right: 0;
+    }
+
+    .hero-node-three {
+      left: 0;
+    }
+
+    .hero-visual-caption {
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      width: 100%;
+      max-width: 100%;
+      justify-content: center;
+      text-align: center;
+      white-space: normal;
+      transform: none;
+    }
+
+    .hero-bottom-inner {
+      width: calc(100% - 36px);
+    }
+  }
+
+  @media (max-width: 380px) {
+    .hero-container,
+    .hero-bottom-inner {
+      width: calc(100% - 32px);
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      letter-spacing: -1.8px;
+    }
+
+    .hero-node {
+      padding-inline: 6px;
+      font-size: 7px;
+    }
+  }
+
+
+  @media (max-width: 600px) {
+    .hero h1 {
+      width: 100%;
+      max-width: 100%;
+      margin-inline: auto;
+      font-size: clamp(30px, 8.5vw, 43px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    .hero h1 span {
+      display: block;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .hero h1 {
+      font-size: 30px;
+      letter-spacing: -1.2px;
+    }
+  }
+
+</style>

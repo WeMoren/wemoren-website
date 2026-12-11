@@ -1,0 +1,57 @@
+
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Navbar from "../../components/Navbar.jsx";
+import Footer from "../../components/Footer.jsx";
+import ServiceDetailPage from "../../components/ServiceDetailPage.jsx";
+import serviceDetails from "../../data/serviceDetails.js";
+
+
+export function getStaticPaths() {
+  const serviceSlugs = {
+    software: "software-development",
+    web: "web-development",
+    automation: "business-automation",
+    education: "education-technology",
+    businessProfile: "google-business-profile-management",
+  };
+
+  return (
+    Object.entries(serviceDetails) as [
+      keyof typeof serviceSlugs,
+      (typeof serviceDetails)[keyof typeof serviceDetails]
+    ][]
+  ).map(([key, service]) => ({
+    params: { slug: serviceSlugs[key] },
+    props: { service },
+  }));
+}
+
+
+
+const { service } = Astro.props;
+
+/** @type {Record<string, string>} */
+const serviceSeoTitles = {
+  "SOFTWARE DEVELOPMENT": "Custom Software Development",
+  "WEB DEVELOPMENT": "Web Development",
+  "BUSINESS AUTOMATION": "Business Automation",
+  "EDUCATION TECHNOLOGY": "Education Technology",
+  "GOOGLE BUSINESS PROFILE MANAGEMENT": "Google Business Profile Management",
+};
+
+const seoTitle = Object.entries(serviceSeoTitles).find(
+  ([key]) => key === service.eyebrow
+)?.[1] ?? service.eyebrow;
+---
+
+<MainLayout
+  title={`${seoTitle} | WeMoren Web Services`}
+  description={service.intro}
+>
+  <Navbar client:load />
+  <main>
+    <ServiceDetailPage service={service} />
+  </main>
+  <Footer />
+</MainLayout>

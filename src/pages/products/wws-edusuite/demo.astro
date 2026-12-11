@@ -1,0 +1,17 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import Navbar from "../../../components/Navbar.jsx";
+import EduSuiteDemoPage from "../../../components/EduSuiteDemoPage.jsx";
+import Footer from "../../../components/Footer.jsx";
+---
+
+<MainLayout
+  title="Request a WWS-EduSuite Demo | WeMoren Web Services"
+  description="Request a guided WWS-EduSuite demonstration. Explore student management, academic operations, school administration, fees, finance and analytics."
+>
+  <Navbar client:load />
+  <main>
+    <EduSuiteDemoPage client:load />
+  </main>
+  <Footer />
+</MainLayout>

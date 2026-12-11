@@ -1,0 +1,19 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Navbar from "../../components/Navbar.jsx";
+import EduSuitePage from "../../components/EduSuitePage.jsx";
+import ContactCTA from "../../components/ContactCTA.jsx";
+import Footer from "../../components/Footer.jsx";
+---
+
+<MainLayout
+  title="WWS-EduSuite | School Management Platform | WeMoren Web Services"
+  description="Discover WWS-EduSuite, an integrated school management platform for student records, academic management, school administration and analytics."
+>
+  <Navbar client:load />
+  <main>
+    <EduSuitePage client:load />
+    <ContactCTA />
+  </main>
+  <Footer />
+</MainLayout>
